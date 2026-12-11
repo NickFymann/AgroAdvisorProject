@@ -1,0 +1,22 @@
+.results { display: grid; gap: 1.5rem; min-width: 0; }
+.results__eyebrow { margin: 0 0 .3rem; color: var(--green-dark); font-size: .68rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.results h2, .results h3, .results h4, .results p, .results dl { margin-top: 0; }
+.results-forecast { min-width: 0; }
+.results-demo { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; margin-bottom: 1rem; padding: .8rem 1rem; border: 1px solid #efe4a9; border-radius: 12px; background: var(--butter); color: #66571f; font-size: .82rem; }
+.results-demo strong { width: 100%; font-size: .92rem; }
+.results-forecast__header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1rem; }
+.results-forecast__header h2 { margin-bottom: 0; color: var(--green-deep); font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.2; }
+.results-forecast__day dt { color: #728176; font-size: .68rem; line-height: 1.25; }
+.results-forecast__day dd { margin: .2rem 0 0; color: #213e2d; font-size: .75rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.results-forecast { border: 1px solid #dfeadd; border-radius: 14px; background: #fff; padding: 1.15rem; box-shadow: 0 7px 22px rgb(27 68 42 / 5%); }
+.results-forecast__time, .results-forecast__message { margin: .65rem 0 0; color: #647568; font-size: .8rem; }
+.results-forecast__notice { margin-top: .9rem; border-radius: 10px; background: var(--butter); color: #705526; padding: .7rem .85rem; font-size: .8rem; line-height: 1.4; }
+.results-forecast__notice p { margin: .35rem 0 0; overflow-wrap: anywhere; }
+.results-forecast__days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+.results-forecast__day { min-width: 0; border: 1px solid #e3eddf; border-radius: 11px; background: #f8fcf6; padding: .85rem; }
+.results-forecast__day h3 { margin-bottom: .65rem; color: #234a34; font-size: .96rem; }
+.results-forecast__day dl { display: grid; gap: .5rem; margin-bottom: 0; }
+@media (max-width: 680px) {
+  .results-forecast__days { grid-template-columns: 1fr; }
+  .results-forecast__day dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

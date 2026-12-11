@@ -1,0 +1,25 @@
+region:
+  file: region/rostov.geojson
+  name: Rostov Oblast
+  crs: EPSG:4326
+  source: geoBoundaries gbOpen RUS ADM1 (OpenStreetMap/Wambacher)
+  source_url: https://www.geoboundaries.org/api/current/gbOpen/RUS/ADM1/
+  source_data_year: 2017
+  snapshot: 1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc
+  license: Open Data Commons Open Database License 1.0
+  attribution: © OpenStreetMap contributors; geoBoundaries
+soilgrids:
+  version: SoilGrids250m 2.0
+  attribution: ISRIC - World Soil Information
+  license: CC BY 4.0
+  documentation: https://docs.isric.org/globaldata/soilgrids/SoilGrids_faqs_01.html
+  layers:
+    phh2o_0-5cm_mean:
+      file: soil/phh2o_0-5cm_mean.tif
+      source_url: https://files.isric.org/soilgrids/latest/data/phh2o/phh2o_0-5cm_mean.vrt
+      property: pH water
+      statistic: mean
+      depth_cm: [0, 5]
+      native_resolution_m: 250
+      conversion_divisor: 10
+      unit: pH

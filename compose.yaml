@@ -1,0 +1,66 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-agronom}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-only}
+      POSTGRES_DB: ${POSTGRES_DB:-agronom}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/migrations/0001_vector.sql:/docker-entrypoint-initdb.d/0001_vector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: ./backend
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${POSTGRES_USER:-agronom}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-only}
+      DB_NAME: ${POSTGRES_DB:-agronom}
+      DATABASE_URL: ${DATABASE_URL:-}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      DEMO_MODE: ${DEMO_MODE:-}
+    volumes:
+      - ./data:/workspace/data:ro
+      - embedding_models:/models
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-c", "python -m app.db migrate && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+
+  web:
+    build:
+      context: ./frontend
+    environment:
+      API_PROXY_TARGET: http://api:8000
+      DEMO_MODE: ${DEMO_MODE:-}
+      E2E_USER_1: ${E2E_USER_1:-}
+      E2E_PASSWORD_1: ${E2E_PASSWORD_1:-}
+      E2E_USER_2: ${E2E_USER_2:-}
+      E2E_PASSWORD_2: ${E2E_PASSWORD_2:-}
+    ports:
+      - "5173:5173"
+    depends_on:
+      api:
+        condition: service_started
+
+  soil-prep:
+    profiles: ["prepare"]
+    build:
+      context: ./backend
+    volumes:
+      - ./data:/workspace/data:rw
+    command: ["python", "-m", "scripts.prepare_soil"]
+
+volumes:
+  postgres_data:
+  embedding_models:

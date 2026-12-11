@@ -1,0 +1,22 @@
+[
+  {
+    "question": "Что переносит кислую почву?",
+    "expected_crop_ids": ["1721", "1150", "1929", "238663"],
+    "expected_metric": "soil_ph"
+  },
+  {
+    "question": "Какой pH подходит сахарной свёкле?",
+    "expected_crop_ids": ["48742"],
+    "expected_metric": "soil_ph"
+  },
+  {
+    "question": "Сколько дождей за год нужно подсолнечнику?",
+    "expected_crop_ids": ["1191"],
+    "expected_metric": "annual_precipitation"
+  },
+  {
+    "question": "Какое тепло нужно гороху во время роста?",
+    "expected_crop_ids": ["1721"],
+    "expected_metric": "temperature"
+  }
+]

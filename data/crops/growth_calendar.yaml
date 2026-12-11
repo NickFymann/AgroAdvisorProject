@@ -1,0 +1,76 @@
+# Rostov Oblast calendar snapshot checked 2026-11-29.
+# Month-precision windows are broad regional envelopes: the first sowing month
+# starts on day 1, and the final month ends on its last day. Field dates vary.
+# Evidence for both boundaries is recorded in growth_calendar_evidence.md.
+# Harvest is a proxy for maturity where a regional maturity date is unavailable.
+version: "2026-11-29.10"
+windows:
+  - crop_id: "2114"
+    form: озимая
+    precision: month
+    start_month: 8
+    end_month: 7
+    end_basis: harvest
+
+  - crop_id: "1232"
+    form: яровая
+    precision: month
+    start_month: 3
+    end_month: 7
+    end_basis: harvest
+
+  - crop_id: "1191"
+    form: яровая
+    precision: month
+    start_month: 4
+    end_month: 9
+    end_basis: maturity
+
+  - crop_id: "238663"
+    form: яровая
+    precision: month
+    start_month: 4
+    end_month: 9
+    end_basis: maturity
+
+  - crop_id: "549"
+    form: озимая
+    precision: month
+    start_month: 8
+    end_month: 7
+    end_basis: maturity
+
+  - crop_id: "1721"
+    form: яровая
+    precision: month
+    start_month: 3
+    end_month: 7
+    end_basis: harvest
+
+  - crop_id: "1150"
+    form: яровая
+    precision: month
+    start_month: 4
+    end_month: 9
+    end_basis: maturity
+
+  - crop_id: "1929"
+    form: озимая
+    precision: month
+    start_month: 8
+    end_month: 7
+    end_basis: harvest
+
+  - crop_id: "8280"
+    form: яровая
+    precision: month
+    start_month: 4
+    end_month: 8
+    end_basis: harvest
+
+  - crop_id: "48742"
+    form: яровая
+    precision: month
+    start_month: 3
+    end_month: 11
+    end_basis: harvest

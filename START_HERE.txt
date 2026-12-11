@@ -1,0 +1,30 @@
+﻿АГРОСОВЕТНИК. ЗАПУСК НА ДРУГОМ ПК
+
+1. Распакуйте архив и откройте терминал в папке AgroAdvisor с файлом compose.yaml.
+2. Запустите Docker Desktop в режиме Linux containers или Docker Engine с Compose.
+3. Скопируйте .env.example в .env. В PowerShell используйте:
+   Copy-Item .env.example .env
+   В bash используйте: cp .env.example .env
+
+4. Выполните по порядку:
+   docker compose build api web
+   docker compose up -d --wait db
+   docker compose run --rm api python -m scripts.import_crops
+   docker compose run --rm api python -m scripts.index_crops
+   docker compose up -d api web
+
+5. Откройте http://localhost:5173 и зарегистрируйте аккаунт.
+   Для первой сборки и загрузки модели поиска E5 потребуется интернет.
+
+ДЕМО И ПОЛНЫЙ РЕЖИМ
+
+По умолчанию .env.example включает деморежим с тестовыми данными.
+Для живых источников и Gemini задайте DEMO_MODE=0 и GOOGLE_API_KEY
+в локальном .env. Почвенный растр уже лежит в data/soil.
+Если приложение уже работает, примените настройки командой:
+   docker compose up -d --no-deps --force-recreate api web
+
+В архиве лежат актуальные исходники, миграции, каталог культур и геоданные.
+Настройки с ключами и данные аккаунтов находятся отдельно от этих файлов.
+Новая установка создаёт собственную базу в томе postgres_data.
+Подробности о проекте и проверках находятся в README.md.

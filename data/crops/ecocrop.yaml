@@ -1,0 +1,277 @@
+# Local snapshot of FAO ECOCROP crop cards, checked 2026-11-29.
+# Card IDs refer to https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=<id>.
+# ECOCROP does not state a release version or a sampling depth for soil pH.
+# Temperature is for the crop growth cycle; rainfall is annual.
+# Forms select regional calendars; ECOCROP thresholds remain species-level
+# and are not form-specific.
+version: "2026-11-29.1"
+profiles:
+  - id: "2114"
+    name_ru: Пшеница мягкая
+    scientific_name: Triticum aestivum
+    form: озимая
+    criteria:
+      - metric: temperature
+        unit: "°C"
+        context: growing_cycle
+        optimal_min: 15
+        optimal_max: 23
+        absolute_min: 5
+        absolute_max: 27
+      - metric: annual_precipitation
+        unit: mm
+        context: annual
+        optimal_min: 750
+        optimal_max: 900
+        absolute_min: 300
+        absolute_max: 1600
+      - metric: soil_ph
+        unit: pH
+        context: soil_unspecified
+        optimal_min: 6
+        optimal_max: 7
+        absolute_min: 5.5
+        absolute_max: 8.5
+
+  - id: "1232"
+    name_ru: Ячмень обыкновенный
+    scientific_name: Hordeum vulgare
+    form: яровая
+    criteria:
+      - metric: temperature
+        unit: "°C"
+        context: growing_cycle
+        optimal_min: 15
+        optimal_max: 20
+        absolute_min: 2
+        absolute_max: 40
+      - metric: annual_precipitation
+        unit: mm
+        context: annual
+        optimal_min: 500
+        optimal_max: 1000
+        absolute_min: 200
+        absolute_max: 2000
+      - metric: soil_ph
+        unit: pH
+        context: soil_unspecified
+        optimal_min: 6.5
+        optimal_max: 7.5
+        absolute_min: 6
+        absolute_max: 8
+
+  - id: "1191"
+    name_ru: Подсолнечник
+    scientific_name: Helianthus annuus
+    form: яровая
+    criteria:
+      - metric: temperature
+        unit: "°C"
+        context: growing_cycle
+        optimal_min: 17
+        optimal_max: 34
+        absolute_min: 5
+        absolute_max: 45
+      - metric: annual_precipitation
+        unit: mm
+        context: annual
+        optimal_min: 600
+        optimal_max: 1000
+        absolute_min: 300
+        absolute_max: 1600
+      - metric: soil_ph
+        unit: pH
+        context: soil_unspecified
+        optimal_min: 6
+        optimal_max: 7.5
+        absolute_min: 5.5
+        absolute_max: 8
+
+  - id: "238663"
+    name_ru: Кукуруза на зерно
+    scientific_name: Zea mays ssp. mays
+    form: яровая
+    criteria:
+      - metric: temperature
+        unit: "°C"
+        context: growing_cycle
+        optimal_min: 18
+        optimal_max: 33
+        absolute_min: 10
+        absolute_max: 47
+      - metric: annual_precipitation
+        unit: mm
+        context: annual
+        optimal_min: 600
+        optimal_max: 1200
+        absolute_min: 400
+        absolute_max: 1800
+      - metric: soil_ph
+        unit: pH
+        context: soil_unspecified
+        optimal_min: 5
+        optimal_max: 7
+        absolute_min: 4.5
+        absolute_max: 8.5
+
+  - id: "549"
+    name_ru: Рапс
+    scientific_name: Brassica napus
+    form: озимая
+    criteria:
+      - metric: temperature
+        unit: "°C"
+        context: growing_cycle
+        optimal_min: 15
+        optimal_max: 25
+        absolute_min: 5
+        absolute_max: 41
+      - metric: annual_precipitation
+        unit: mm
+        context: annual
+        optimal_min: 500
+        optimal_max: 1000
+        absolute_min: 400
+        absolute_max: 2800
+      - metric: soil_ph
+        unit: pH
+        context: soil_unspecified
+        optimal_min: 6.5
+        optimal_max: 7.6
+        absolute_min: 5.5
+        absolute_max: 8
+
+  - id: "1721"
+    name_ru: Горох посевной
+    scientific_name: Pisum sativum
+    form: яровая
+    criteria:
+      - metric: temperature
+        unit: "°C"
+        context: growing_cycle
+        optimal_min: 10
+        optimal_max: 24
+        absolute_min: 4
+        absolute_max: 30
+      - metric: annual_precipitation
+        unit: mm
+        context: annual
+        optimal_min: 800
+        optimal_max: 1200
+        absolute_min: 350
+        absolute_max: 2500
+      - metric: soil_ph
+        unit: pH
+        context: soil_unspecified
+        optimal_min: 5.5
+        optimal_max: 7
+        absolute_min: 4.5
+        absolute_max: 8.3
+
+  - id: "1150"
+    name_ru: Соя
+    scientific_name: Glycine max
+    form: яровая
+    criteria:
+      - metric: temperature
+        unit: "°C"
+        context: growing_cycle
+        optimal_min: 20
+        optimal_max: 33
+        absolute_min: 10
+        absolute_max: 38
+      - metric: annual_precipitation
+        unit: mm
+        context: annual
+        optimal_min: 600
+        optimal_max: 1500
+        absolute_min: 450
+        absolute_max: 1800
+      - metric: soil_ph
+        unit: pH
+        context: soil_unspecified
+        optimal_min: 5.5
+        optimal_max: 6.5
+        absolute_min: 4.5
+        absolute_max: 8.4
+
+  - id: "1929"
+    name_ru: Рожь
+    scientific_name: Secale cereale
+    form: озимая
+    criteria:
+      - metric: temperature
+        unit: "°C"
+        context: growing_cycle
+        optimal_min: 15
+        optimal_max: 20
+        absolute_min: 3
+        absolute_max: 31
+      - metric: annual_precipitation
+        unit: mm
+        context: annual
+        optimal_min: 600
+        optimal_max: 1000
+        absolute_min: 400
+        absolute_max: 2000
+      - metric: soil_ph
+        unit: pH
+        context: soil_unspecified
+        optimal_min: 5.5
+        optimal_max: 6
+        absolute_min: 4.5
+        absolute_max: 8.2
+
+  - id: "8280"
+    name_ru: Просо посевное
+    scientific_name: Panicum miliaceum
+    form: яровая
+    criteria:
+      - metric: temperature
+        unit: "°C"
+        context: growing_cycle
+        optimal_min: 20
+        optimal_max: 32
+        absolute_min: 15
+        absolute_max: 45
+      - metric: annual_precipitation
+        unit: mm
+        context: annual
+        optimal_min: 500
+        optimal_max: 750
+        absolute_min: 200
+        absolute_max: 1000
+      - metric: soil_ph
+        unit: pH
+        context: soil_unspecified
+        optimal_min: 6
+        optimal_max: 6.5
+        absolute_min: 5.2
+        absolute_max: 8.2
+
+  - id: "48742"
+    name_ru: Сахарная свёкла
+    scientific_name: Beta vulgaris var. saccharifera
+    form: яровая
+    criteria:
+      - metric: temperature
+        unit: "°C"
+        context: growing_cycle
+        optimal_min: 15
+        optimal_max: 25
+        absolute_min: 7
+        absolute_max: 30
+      - metric: annual_precipitation
+        unit: mm
+        context: annual
+        optimal_min: 400
+        optimal_max: 700
+        absolute_min: 250
+        absolute_max: 1000
+      - metric: soil_ph
+        unit: pH
+        context: soil_unspecified
+        optimal_min: 6
+        optimal_max: 6.8
+        absolute_min: 5.5
+        absolute_max: 8.5

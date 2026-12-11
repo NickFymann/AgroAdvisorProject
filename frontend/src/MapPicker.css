@@ -1,0 +1,96 @@
+.map-picker {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.map-picker__hint,
+.map-picker__credit {
+  margin: 0;
+  color: #596b5f;
+  font-size: 0.73rem;
+  line-height: 1.45;
+}
+
+.map-picker__frame {
+  overflow: hidden;
+  border: 1px solid #d9e8d8;
+  border-radius: 0.85rem;
+  background: #eaf3e7;
+  box-shadow: 0 7px 18px rgb(34 70 40 / 8%);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.map-picker__frame:hover { border-color: #b7d9b3; box-shadow: 0 12px 26px rgb(34 70 40 / 12%); }
+
+.map-picker__frame[aria-disabled='true'] {
+  cursor: wait;
+}
+
+.map-picker__canvas {
+  width: 100%;
+  height: 235px;
+}
+
+.map-picker__marker {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fffdf3;
+  box-shadow: 0 2px 8px #1f382c66;
+}
+
+.map-picker__marker span {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fbc500;
+  border: 1px solid #398233;
+}
+
+.map-picker__coordinates {
+  color: #35613b;
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.map-picker__error {
+  margin: 0;
+  color: #913f25;
+  font-size: 0.88rem;
+}
+
+.map-picker__dialog {
+  width: min(24rem, calc(100% - 2rem));
+  padding: 1.4rem;
+  border: 1px solid #d9e8d8;
+  border-radius: 0.85rem;
+  color: #23332c;
+  background: #fff;
+  box-shadow: 0 1rem 3rem #142b2133;
+}
+.map-picker__dialog[open] { animation: map-dialog-enter .25s cubic-bezier(.2, .75, .2, 1) both; }
+@keyframes map-dialog-enter { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.map-picker__dialog::backdrop { background: #17251c66; }
+.map-picker__dialog h3 { margin: 0; font-size: 1.1rem; }
+.map-picker__dialog p { margin: .7rem 0 1.2rem; }
+.map-picker__dialog button {
+  padding: .55rem 1rem;
+  border: 0;
+  border-radius: .55rem;
+  color: #fff;
+  background: #398233;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.map-picker__dialog button:hover { background: #285d32; transform: translateY(-1px); }
+
+@media (max-width: 600px) {
+  .map-picker__canvas { height: 230px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-picker__frame, .map-picker__dialog button { transition: none; }
+  .map-picker__dialog[open] { animation: none; }
+  .map-picker__dialog button:hover { transform: none; }
+}

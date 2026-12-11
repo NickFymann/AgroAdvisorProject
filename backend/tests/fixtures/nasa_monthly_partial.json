@@ -1,0 +1,74 @@
+{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      39.717,
+      47.235,
+      54.99
+    ]
+  },
+  "properties": {
+    "parameter": {
+      "PRECTOTCORR": {
+        "202001": 1.0,
+        "202002": 1.0,
+        "202003": -999.0,
+        "202004": 1.0,
+        "202005": 1.0,
+        "202006": 1.0,
+        "202007": 1.0,
+        "202008": 1.0,
+        "202009": 1.0,
+        "202010": 1.0,
+        "202011": 1.0,
+        "202012": 1.0,
+        "202013": 9999.0
+      },
+      "T2M": {
+        "202001": 10.0,
+        "202002": 10.0,
+        "202003": 10.0,
+        "202004": 10.0,
+        "202005": 10.0,
+        "202006": 10.0,
+        "202007": 10.0,
+        "202008": 10.0,
+        "202009": 10.0,
+        "202010": 10.0,
+        "202011": 10.0,
+        "202012": 10.0,
+        "202013": 888.0
+      }
+    }
+  },
+  "header": {
+    "title": "NASA/POWER Source Native Resolution Monthly and Annual",
+    "api": {
+      "version": "v2.10.1",
+      "name": "POWER Monthly and Annual API"
+    },
+    "sources": [
+      "MERRA2"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "20200101",
+    "end": "20201231"
+  },
+  "messages": [],
+  "parameters": {
+    "PRECTOTCORR": {
+      "units": "mm/day",
+      "longname": "Precipitation Corrected"
+    },
+    "T2M": {
+      "units": "C",
+      "longname": "Temperature at 2 Meters"
+    }
+  },
+  "times": {
+    "data": 0.118,
+    "process": 0.01
+  }
+}

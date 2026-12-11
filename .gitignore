@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+key.txt
+__pycache__/
+.pytest_cache/
+.venv/
+*.py[cod]
+data/soil/
+data/demo/live/
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
